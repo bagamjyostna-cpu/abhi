@@ -1,0 +1,1109 @@
+<doctype html> <html lang="en"> <head> <meta charset="utf-8" /> <meta name="viewport" content="width=device-width, initial-scale=1" /> <title>Happy Birthday My Hubby 💖</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  #muteBtn {
+  color: #000; 
+}
+/* Heart under "Since your birth..." text */
+#page1 .center-heart-under{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  margin:14px 0 10px;
+}
+
+#page1 .center-heart-under img{
+  width:110px;
+  max-width:40vw;
+  animation: softBeat 3s ease-in-out infinite;
+  filter: drop-shadow(0 8px 22px rgba(194,24,91,0.25));
+}
+
+@keyframes softBeat{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.06); }
+}
+
+@media(max-width:480px){
+  #page1 .center-heart-under img{
+    width:90px;
+  }
+}
+
+/* gentle heartbeat */
+@keyframes heartPulse{
+  0%,100%{ transform:scale(1); }
+  50%{ transform:scale(1.08); }
+}
+
+/* smaller on phones */
+@media(max-width:480px){
+  #page1 .center-heart img{
+    width:95px;
+  }
+}
+
+/* Floating hearts (copied behavior from code 2) */
+.floatingHeart {
+  position: absolute;
+  bottom: -50px;
+  width: 30px;
+  height: 30px;
+  background-image: url('heart.png.png');
+  background-size: cover;
+  opacity: 0;
+  pointer-events: none;
+  animation: floatUpSoft 5s ease-in forwards;
+  z-index: 3;
+}
+
+@keyframes floatUpSoft {
+  0% {
+    transform: translateX(0) translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(-20px) translateY(-400px) scale(1.2);
+    opacity: 0;
+  }
+}
+  #page1::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background-image:url('heart.png.png');
+  background-repeat:repeat;
+  background-size:26px;
+  opacity:0.03;
+  pointer-events:none;
+}
+
+/* ensure content stays above background */
+#page1 .card{
+  position:relative;
+  z-index:2;
+}
+
+:root{
+  --pink:#ffd8e8;
+  --deep:#c2185b;
+  --muted:#7b1fa2;
+  --bg-soft: rgba(255, 245, 250, 0.8);
+}
+
+/* basic reset */
+*{box-sizing:border-box}
+html,body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  /* gradient background for all pages */
+  background: linear-gradient(180deg, #fa68a5, #424142);
+  color: #2c1338;
+  overflow: hidden;
+}
+
+
+/* slides wrapper */
+.slides{position:relative;width:100vw;height:100vh;overflow:hidden}
+.slide{position:absolute;inset:0;transform:translateX(100%);transition:transform .85s cubic-bezier(.2,.8,.2,1);display:flex;align-items:center;justify-content:center;padding:18px}
+.slide.active{transform:translateX(0);z-index:2}
+
+/* card-like content area (keeps content tidy on mobile) */
+.card {
+  width:100%;
+  max-width:920px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,250,253,0.7));
+  border-radius:16px;
+  padding:20px;
+  box-shadow:0 20px 60px rgba(197,45,103,0.08);
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  align-items:center;
+}
+
+/* controls/buttons */
+.controls{position:absolute;right:18px;bottom:18px;display:flex;gap:10px;z-index:3}
+.btn{background:linear-gradient(90deg,#ff9ac1,#ff7fb0);border:none;color:white;padding:10px 14px;border-radius:10px;font-weight:600;cursor:pointer;box-shadow:0 10px 30px rgba(255,125,160,0.12)}
+.btn.ghost{background:transparent;border:1px solid rgba(120,30,80,0.08);color:#5a2b4f}
+
+/* small responsive tweaks */
+@media (max-width:720px){
+  #landingQuote{max-width:75%}
+  .card{padding:16px;border-radius:14px}
+  #tree{width:160px}
+}
+
+/* Page contents */
+h1 {margin:0;font-size:20px}
+.lead{color:#6a2678;margin-top:6px;font-size:15px;text-align:center}
+
+/* typed message */
+.typedBox{font-size:16px;line-height:1.45;min-height:120px;max-width:92%}
+
+/* Flower grid - use CSS grid for stable layout */
+.flowerGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;max-width:560px;margin:12px auto}
+.flower{width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;cursor:pointer;display:block;background:#fff;border:1px solid rgba(0,0,0,0.03);box-shadow:0 8px 18px rgba(120,30,80,0.04)}
+.flower img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .18s ease;pointer-events:none}
+.flower:active img, .flower:focus img { transform: none !important } /* avoid zooming on press */
+
+/* make grid adapt on smaller screens */
+@media (max-width:920px){
+  .flowerGrid{grid-template-columns:repeat(3,1fr);max-width:480px}
+}
+@media (max-width:480px){
+  .flowerGrid{grid-template-columns:repeat(3,1fr);gap:10px;max-width:360px}
+  h1{font-size:18px}
+  .btn{padding:10px 12px;font-size:15px}
+  .typedBox{font-size:15px}
+}
+
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.35);
+  z-index:9999;
+  padding:18px;
+}
+
+.modal.active{
+  display:flex;
+}
+
+.modalCard{width:100%;max-width:520px;background:white;border-radius:12px;padding:18px;position:relative;box-shadow:0 40px 90px rgba(35,10,40,0.28)}
+.closeX{position:absolute;right:14px;top:10px;background:none;border:none;font-size:20px;color:var(--deep);cursor:pointer}
+#modalImg{width:110px;height:110px;object-fit:cover;border-radius:10px;margin:8px auto 12px;display:block;pointer-events:none}
+.reasonTitle{
+  font-family: 'Dancing Script', cursive;
+  font-size:32px;
+  color: var(--deep);
+  text-align: center;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.reasonText{ font-size:14.5px;color:#6a2678; line-height:1.65;text-align:center;padding:0 6px}
+@media(max-width:480px){
+  .reasonTitle{
+    font-size:26px;
+  }
+}
+
+
+/* ensure modal image doesn't zoom/overflow */
+.modal img{transform:none!important;transition:none!important}
+
+/* Floating hearts base class */
+.heart, .endingHeart, .endingKiss{
+  position:absolute;pointer-events:none;background-size:contain;background-repeat:no-repeat;opacity:0.95;z-index:4
+}
+
+/* Kiss emoji floating */
+.endingKissEmoji{
+  position:absolute;
+  font-size:22px;
+  pointer-events:none;
+  z-index:4;
+  animation: floatUpEnding 5s linear forwards;
+}
+/* ❤️ floating heart emoji on all pages */
+.floatingHeartEmoji{
+  position:absolute;
+  pointer-events:none;
+  z-index:3;
+  animation: floatUp 6s linear forwards;
+  opacity:0.9;
+}
+
+
+/* ending animations (used by JS) */
+@keyframes floatUpEnding {
+  0%{transform:translateY(0) scale(.6);opacity:0}
+  25%{opacity:1}
+  50%{transform:translateY(-150px) scale(1);opacity:.9}
+  100%{transform:translateY(-400px) scale(1.2);opacity:0}
+}
+@keyframes floatUp {
+  0%{transform:translateY(0) scale(.6);opacity:0}
+  30%{opacity:1}
+  100%{transform:translateY(-420px) scale(1.15);opacity:0}
+}
+
+/* Garden page styling (page 5) */
+#page5Content{
+  width:100%;max-width:820px;padding:28px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,250,253,0.65));backdrop-filter: blur(3px);box-shadow:0 20px 60px rgba(150,60,100,0.06);text-align:center
+}
+.garden-title{
+  font-family:'Parisienne', cursive;
+  font-size:46px;
+  color:var(--deep);
+  margin:0;
+  letter-spacing:2px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+/* Animate each letter */
+.garden-title span {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: floatIn 0.8s forwards;
+}
+
+/* Animation keyframes */
+@keyframes floatIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+.garden-text{font-size:16px;color:#6a2678;line-height:1.6;margin-top:12px;max-width:820px;margin-left:auto;margin-right:auto}
+@media(max-width:480px){
+  .garden-title{
+    font-size:36px;
+    letter-spacing:1.2px;
+  }
+}
+
+
+
+/* background for garden page (blurred floral) */
+.garden-bg {
+  position:absolute;inset:0; background: linear-gradient(180deg, #fa68a5, #424142);background-size:cover;background-position:center;filter:blur(6px) saturate(.95);z-index:0;pointer-events:none;
+}
+
+/* petals canvas container sits above background but below content */
+.petals-layer{position:absolute;inset:0;pointer-events:none;z-index:1}
+
+/* small responsive */
+@media(max-width:480px){
+  .garden-title{font-size:26px}
+  .garden-text{font-size:14.5px;padding:8px}
+  #page5Content{padding:18px}
+}
+
+/* final thank-you slide enhancements */
+#page6 .card{align-items:center;justify-content:center;padding:28px}
+#modalText {
+  white-space: normal;
+  line-height: 1.8;
+  font-size: 16px;
+  text-align: left;
+  font-family: 'Poppins', sans-serif;
+}
+/* =========================
+   OUR MOMENTS – FULLSCREEN SCRAPBOOK
+   ========================= */
+#page6{
+  padding:0;
+}
+
+#page6 .scrapbook{
+  position:relative;
+  width:100vw;
+  height:100vh;
+  overflow:hidden;
+}
+
+/* BIGGER PHOTOS */
+#page6 .photo{
+  position:absolute;
+  width:260px; /* bigger */
+  background:#fff;
+  padding:12px;
+  box-shadow:0 20px 35px rgba(0,0,0,0.28);
+  border-radius:10px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+#page6 .photo img{
+  width:100%;
+  border-radius:8px;
+}
+
+#page6 .photo:hover{
+  z-index:20;
+  transform: scale(1.12) rotate(0deg);
+  box-shadow:0 30px 45px rgba(0,0,0,0.38);
+}
+
+/* TAPE */
+#page6 .tape{
+  position:absolute;
+  top:-14px;
+  left:50%;
+  transform:translateX(-50%) rotate(-6deg);
+  width:70px;
+  height:22px;
+  background:rgba(255,255,255,0.65);
+  border:1px solid #ddd;
+  box-shadow:0 2px 5px rgba(0,0,0,0.18);
+}
+
+/* POSITIONS – SAME FEEL, MORE SPACE */
+#page6 .p1{ top:8%;  left:12%; transform:rotate(-8deg); }
+#page6 .p2{ top:16%; left:32%; transform:rotate(6deg); }
+#page6 .p3{ top:10%; left:58%; transform:rotate(-3deg); }
+#page6 .p4{ top:52%; left:18%; transform:rotate(5deg); }
+#page6 .p5{ top:55%; left:52%; transform:rotate(-6deg); }
+#page6 .p6{ top:32%; left:78%; transform:rotate(8deg); }
+
+/* MOBILE */
+@media(max-width:768px){
+  #page6 .photo{
+    width:200px;
+  }
+}
+#page6 .future-us{
+  position:absolute;
+  top:24px;
+  width:100%;
+  text-align:center;
+  font-family:'Playfair Display', serif; /* SOFT FONT */
+  font-size:34px;
+  font-weight:500;
+  color:#000;
+  letter-spacing:0.8px;
+  z-index:5;
+}
+
+
+#page6 .future-sub{
+  position:absolute;
+  top:74px;
+  width:100%;
+  text-align:center;
+  font-family:'Playfair Display', serif;
+  font-size:15px;
+  font-weight:400;
+  color:rgba(0,0,0,0.75);
+  letter-spacing:0.4px;
+  z-index:5;
+}
+
+
+
+
+
+@media(max-width:768px){
+  #page6 .future-us{
+    font-size:34px;
+  }
+}
+
+/* reuse garden-title for heading */
+.garden-title{
+  font-family:'Parisienne', cursive;
+  font-size:46px;
+  color:var(--deep);
+  margin:0;
+  letter-spacing:2px;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* reuse garden-text for poem */
+.garden-text{
+  font-size:16px;
+  color:#6a2678;
+  line-height:1.6;
+  margin-top:12px;
+  max-width:820px;
+  margin-left:auto;
+  margin-right:auto;
+  text-align:center;
+}
+@media(max-width:480px){
+  .garden-title{
+    font-size:36px;
+    letter-spacing:1.2px;
+  }
+  .garden-text{
+    font-size:14.5px;
+    padding:8px;
+  }
+}
+
+/* Paragraphs inside garden-text: smaller gaps */
+.garden-text p {
+  margin: 4px 0;       /* vertical space between lines */
+  line-height: 1.45;   /* controls text spacing inside <p> */
+}
+#page6 .future-back {
+  background: linear-gradient(135deg, #000000, #8b003b);
+  color: #fff;
+  box-shadow: 0 10px 30px rgba(139,0,59,0.35);
+}
+
+
+
+
+</style>
+</head>
+<body>
+
+<!-- Audio controls (play: red heart; paused: white heart) -->
+<div style="position:fixed;left:12px;bottom:12px;z-index:1200;display:flex;gap:8px;align-items:center">
+  <button id="playBtn" class="btn" style="padding:8px 10px;font-size:16px">❤️</button>
+  <button id="muteBtn" class="btn" style="padding:8px 10px">♪</button>
+</div>
+
+
+
+<!-- audio (you will replace the src later) -->
+<audio id="bgAudio" loop preload="auto">
+  <source src="bgm1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="slides">
+<section class="slide active" id="page1">
+  <div class="card">
+
+
+ <div id="landingQuote" style="text-align:left; width:100%; max-width:86%;">
+  <h1 style="font-size:20px; margin:0;">Since your birth, my world feels magical,</h1>
+
+  <p class="lead" style="text-align:left; margin-top:6px;">
+Because you made me feel love,
+ my little soul felt a sense of care💗I found my family in a single person😭you added comfort to my life.
+
+   </p>
+</div>
+<!-- Heart under intro text -->
+<div class="center-heart-under">
+  <img src="heart.png.png" alt="My Heart">
+</div>
+
+    <div id="timerBox" style="width:100%; text-align:left; margin-top:10px;">
+  <div class="bornDate" style="font-size:15px; font-weight:600;">
+    Born on <strong>1 January 2001</strong>
+  </div>
+
+<div id="timer" style="font-size:11px; margin-top:4px; color:#444;"></div>
+
+</div>
+
+    <div class="controls">
+      <button class="btn" onclick="go(2)">Next</button>
+    </div>
+  </div>
+</section>
+
+
+  <!-- PAGE 2 -->
+  <section class="slide" id="page2">
+    <div class="card">
+      <div style="text-align:center;">
+        <h1>❤ Happy Birthday My Love ❤</h1>
+        <p class="lead">One chotu sa cake apke liye baby...   it's just as cute as your gf😆🌷toh isko pyar kro🥺</p>
+        <img id="cakeImg" src="cake.png.jpg" alt="cake" style="width:180px;border-radius:10px;margin-top:12px">
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:18px">
+       <button class="btn ghost" onclick="go(1)">Back</button>
+        <button class="btn" onclick="go(3)">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="slide" id="page3">
+    <div class="card" style="align-items:center">
+      <h1>❤ A Special Message For You ❤</h1>
+      <div class="typedBox" id="typedText">
+</div>
+
+
+      <div style="display:flex;justify-content:space-between;width:100%;margin-top:18px">
+        <button class="btn ghost" onclick="go(2)">Back</button>
+        <button class="btn" onclick="go(4)">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 4: Flowers only -->
+  <section class="slide" id="page4">
+    <div class="card" style="align-items:center">
+      <h1>Choose one of them</h1>
+      <p class="lead">Click one of them — and I'll tell you why it reminds me of you my love❤️</p>
+
+      <div class="flowerGrid" aria-hidden="false">
+        <div class="flower" tabindex="0" onclick="openModal('Chocolate','chocolate.jpeg',1)"><img src="chocolate.jpeg" alt="chocolate"></div>
+        <div class="flower" tabindex="0" onclick="openModal('Tulips','tulips.jpeg',2)"><img src="tulips.jpeg" alt="tulips"></div>
+        <div class="flower" tabindex="0" onclick="openModal('Moon','moon.jpeg',3)"><img src="moon.jpeg" alt="moon"></div>
+        <div class="flower" tabindex="0" onclick="openModal('Soft toy','soft toy.jpeg',4)"><img src="soft toy.jpeg" alt="soft toy"></div>
+        <div class="flower" tabindex="0" onclick="openModal('Rain','rain.jpeg',5)"><img src="rain.jpeg" alt="rain"></div>
+        <div class="flower" tabindex="0" onclick="openModal('Scarf','scarf.jpeg',6)"><img src="scarf.jpeg" alt="scarf"></div>
+        <div class="flower" tabindex="0" onclick="openModal('Bear','bear.jpeg',7)"><img src="bear.jpeg" alt="bear"></div>
+        <div class="flower" tabindex="0" onclick="openModal('Swan','swan.jpeg',8)"><img src="swan.jpeg" alt="swan"></div>
+        <div class="flower" tabindex="0" onclick="openModal('House','house.jpeg',9)"><img src="house.jpeg" alt="house"></div>
+        <div class="flower" tabindex="0" onclick="openModal('Soft blanket','soft blanket.jpeg',10)"><img src="soft blanket.jpeg" alt="soft blanket"></div>
+      
+      </div>
+
+      <!-- small note removed from here (moved to garden page) -->
+      <div style="display:flex;gap:12px;margin-top:18px">
+        <button class="btn ghost" onclick="go(3)">Back</button>
+        <button class="btn" onclick="go(5)">Next</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE 5: GARDEN (new) -->
+  <section class="slide" id="page5" style="overflow:visible">
+    <!-- blurred floral bg + petals layer -->
+    <div class="garden-bg" aria-hidden="true"></div>
+    <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+   <div id="page5Content" style="position:relative;z-index:3">
+ <div class="garden-title">Every Feeling, Every Word</div>
+
+
+  <div class="garden-text" id="gardenText">
+    <p>
+     every feeling,every word, every emotion, every thing that exist..it's all about you the love of my life💗😭<br>
+For my bear jo mujhe sakun deta hai khushi deta h🌷<br>
+For the man jo meri duniya mein khushiya laata h jo khudme hi meri duniya hai<br>
+For my baby🌷💗who's my unpaid therapist and a listener!!<br>
+</p>
+mera likha har word hr feeling har emotion..sb kmm h pr sb mera pyar h tumhare liye🌷😭tum bohot pyare ho mere ho aur meri duniya ho tum kbi bhi glti se bhi himmat mt krna akela feel krne ki your girl is there for you in every ups and downs😘💗no matter what happens!! <br>
+    </p>
+    <p class="signature">
+      My heart is always yours baby ❤
+    </p>
+  </div>
+
+  <div style="display:flex;gap:12px;justify-content:center;margin-top:18px">
+    <button class="btn ghost" onclick="go(4)">Back</button>
+    <button class="btn" onclick="go(6)">Next</button>
+  </div>
+</div>
+  </section>
+ 
+
+</style>
+</head>
+<body>
+
+ <!-- PAGE 6: OUR MOMENTS (FULLSCREEN) -->
+<section class="slide" id="page6">
+  <div class="scrapbook">
+<div class="future-us">Future Us</div>
+<div class="future-sub">If it’s us, it’ll be this kind of happy.</div>
+
+
+    <div class="photo p1">
+      <img src="pic1.jpeg">
+      <span class="tape"></span>
+    </div>
+
+    <div class="photo p2">
+      <img src="pic2.jpeg">
+      <span class="tape"></span>
+    </div>
+
+    <div class="photo p3">
+      <img src="pic3.jpeg">
+      <span class="tape"></span>
+    </div>
+
+    <div class="photo p4">
+      <img src="pic4.jpeg">
+      <span class="tape"></span>
+    </div>
+
+    <div class="photo p5">
+      <img src="pic5.jpeg">
+      <span class="tape"></span>
+    </div>
+
+    <div class="photo p6">
+      <img src="pic6.jpeg">
+      <span class="tape"></span>
+    </div>
+    <div class="controls">
+    <button class="btn future-back" onclick="go(5)">Back</button>
+      <button class="btn" onclick="go(7)">Next</button>
+    </div>
+  </div>
+</section>
+
+  
+<!-- PAGE 7: SOMEDAY (styled like page 5) -->
+<section class="slide" id="page7" style="overflow:visible">
+  <!-- Background (same as garden page) -->
+  <div class="garden-bg" aria-hidden="true"></div>
+  <!-- Petals layer (same as page 5) -->
+  <div class="petals-layer" id="petalsLayer7" aria-hidden="true"></div>
+
+  <!-- Card container (same as page 5) -->
+  <div id="page7Content" style="position:relative; z-index:3; width:100%; max-width:820px; 
+       padding:28px; border-radius:14px; background:linear-gradient(180deg, rgba(255,255,255,0.85), rgba(255,250,253,0.65)); 
+       backdrop-filter: blur(3px); box-shadow:0 20px 60px rgba(150,60,100,0.06); text-align:center;">
+
+    <!-- Heading (same font, size, and style as page 5) -->
+    <div class="garden-title">Someday</div>
+
+    <!-- Poem text -->
+    <div class="garden-text" id="futurePoem">
+      <p>If we are together,</p>
+      <p>this is how I imagine us,</p>
+      <p>quiet mornings, shared silences,</p>
+      <p>laughter finding its way back home.</p>
+
+      <p>I don’t want perfect days,</p>
+      <p>I want real ones.</p>
+      <p>With you beside me,</p>
+      <p>choosing me, even on the hard days.</p>
+
+      <p>I want to spend all my tomorrows</p>
+      <p>building a life that feels warm,</p>
+      <p>where love isn’t loud, just constant.</p>
+
+      <p>If it’s us,</p>
+      <p>let it be gentle,</p>
+      <p>let it be honest,</p>
+      <p>let it be forever.</p>
+    </div>
+
+    <!-- Navigation buttons -->
+    <div style="display:flex;gap:12px;justify-content:center;margin-top:18px">
+      <button class="btn ghost" onclick="go(6)">Back</button>
+      <button class="btn" onclick="go(8)">Next</button>
+    </div>
+  </div>
+</section>
+
+
+
+  
+
+ <!-- PAGE 8: THANK YOU -->
+<section class="slide" id="page8">
+  <div class="card" style="align-items:center;justify-content:center">
+    <h1>❤ Thank You ❤</h1>
+    <p class="lead" style="text-align:center;max-width:86%;">
+       Thank you darling itna pdhne ke liye i know tumhe itna pdhna psnd nhi hai pr mere liye itna toh kr skte ho na🥺💗khabardar mera ek bhi word ignore kra hua toh summary lungi tumse huh😘🌷haa kitne mrzi dur kyu na jao ek din hum sath honge sathme celebrate krenge but till than words se aur imagination se kaam toh chla hi skte haii💗 i hope mainw tumhe thora toh khush kiya hoga!! aur haa at the end mera sab kuch ho tum 🥺meri duniya tumhare hone se isliye apna dhyan rkha kro...i tried my best to make you feel special soo khabardar udaas huye toh
+      </p> 
+<p style="
+  font-family:'Dancing Script', cursive;
+  font-size:32px;
+  margin-top:10px;
+  color:#c2185b;
+  text-align:center;
+">
+I JUST LOVE YOU SO FREAKING MUCH!! 😘❤️
+</p>
+
+
+  </div>
+</section>
+
+
+<!-- Modal (flower reasons) -->
+<div class="modal" id="modal" role="dialog" aria-hidden="true">
+  <div class="modalCard">
+    <button class="closeX" onclick="closeModal()" aria-label="Close">✕</button>
+    <img id="modalImg" src="" alt="" />
+    <div class="reasonTitle" id="modalTitle">Title</div>
+    <div class="reasonText" id="modalText">Reason text goes here</div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   Initialization & helpers
+   ========================= */
+const audio = document.getElementById('bgAudio');
+const playBtn = document.getElementById('playBtn');
+const muteBtn = document.getElementById('muteBtn');
+
+let currentPage = 1;
+const totalPages = 8;
+
+/* Try to start audio on first meaningful user interaction */
+function unlockAudioOnInteraction() {
+  audio.play().catch(()=>{}); // best-effort
+  document.removeEventListener('click', unlockAudioOnInteraction);
+  document.removeEventListener('touchstart', unlockAudioOnInteraction);
+}
+document.addEventListener('click', unlockAudioOnInteraction, {once:true});
+document.addEventListener('touchstart', unlockAudioOnInteraction, {once:true});
+
+/* Play/Pause toggle with heart icons */
+playBtn.addEventListener('click', ()=>{
+  if(audio.paused){
+    audio.play().then(()=> playBtn.textContent='❤️').catch(()=>{ playBtn.textContent='❤️' });
+  } else {
+    audio.pause();
+    playBtn.textContent='🤍';
+  }
+});
+muteBtn.addEventListener('click', ()=>{
+  audio.muted = !audio.muted;
+  muteBtn.textContent = audio.muted ? '🔇' : '♪';
+});
+
+/* navigation function */
+function go(n){
+  if(n < 1 || n > totalPages) return;
+  const prev = document.getElementById('page'+currentPage);
+  const next = document.getElementById('page'+n);
+  if(prev) prev.classList.remove('active');
+  if(next) next.classList.add('active');
+  currentPage = n;
+  // trigger petal on garden page, and ending visuals on page6
+  handlePageVisuals();
+}
+
+/* start on page1 active (already set) */
+function handlePageVisuals(){
+  // petals: enable on page5
+  if(currentPage === 5) startPetals(); else stopPetals();
+}
+
+/* ---------------------- accurate elapsed time ---------------------- */
+function updateTimer(){
+  const birth = new Date(Date.UTC(2001,1,1,0,0,0)); // 11 January 2001 (UTC midnight)
+  const now = new Date();
+  // compute difference in ms
+  let diff = now.getTime() - birth.getTime();
+  if(diff < 0) diff = 0;
+
+  // derive years, months, days precisely by iterating months
+  let y = birth.getUTCFullYear(), m = birth.getUTCMonth(), d = birth.getUTCDate();
+  let years = 0, months = 0;
+  const tmp = new Date(birth.getTime());
+  while(true){
+    const next = new Date(tmp.getTime());
+    next.setUTCFullYear(tmp.getUTCFullYear()+1);
+    if(next.getTime() <= now.getTime()){ years++; tmp.setUTCFullYear(tmp.getUTCFullYear()+1); }
+    else break;
+  }
+  // months
+  while(true){
+    const next = new Date(tmp.getTime());
+    next.setUTCMonth(tmp.getUTCMonth()+1);
+    if(next.getTime() <= now.getTime()){ months++; tmp.setUTCMonth(tmp.getUTCMonth()+1); }
+    else break;
+  }
+  // days, hours, minutes, seconds from remainder
+  let rem = now.getTime() - tmp.getTime();
+  const days = Math.floor(rem / (24*3600*1000));
+  rem -= days * 24*3600*1000;
+  const hours = Math.floor(rem / (3600*1000));
+  rem -= hours * 3600*1000;
+  const minutes = Math.floor(rem / (60*1000));
+  rem -= minutes * 60*1000;
+  const seconds = Math.floor(rem/1000);
+
+  const el = document.getElementById('timer');
+ el.innerHTML = `${years}y • ${months}m • ${days}d • ${hours}h • ${minutes}m • ${seconds}s`;
+}
+setInterval(updateTimer, 1000);
+updateTimer();
+
+/* =========================
+   Typing effect (page3)
+   ========================= */
+  const message =[
+    
+
+`hum bohot dur tk aa chuke h...shyad is modh pr ki ab lautne ka koi raasta ni h😭💓we have spent alot of our time together fighting, being lovey dovey, gossiping and doing silly talks...always holding each other together with your existence everything feels full and bright.
+
+najane kuch toh khas hai tumhare mein toh us khas ko mujhse kbi mt chinna tumhare hone se mera hona h toh smilee the brightest always my boy your girl loves you just the way you are,your silence speaks alot to me 😭💓so better not hide stuff from me 
+
+i am always here standing as your comfort , supporter, full time loving and caring zone run to me when everything gets hard my love....always.
+`]
+
+
+
+let idx = 0;
+const typedEl = document.getElementById('typedText');
+const fullMessage = message[0]; // your message array has 1 string
+
+function typeText() {
+  if(idx < fullMessage.length){
+    const char = fullMessage[idx++];
+    if(char === "\n"){               // if character is a line break
+      typedEl.innerHTML += "<br>";   // insert HTML line break
+    } else {
+      typedEl.innerHTML += char;     // otherwise, type normally
+    }
+    setTimeout(typeText, 35);        // wait 45ms and type next character
+  }
+}
+
+typeText();
+
+
+/* =========================
+   Flower modal behavior
+   ========================= */
+const flowerTexts = [
+`chocolate reminds me of you because whenever I feel low, whenever things feel like they’re falling apart, chocolate is what I reach for😭It doesn’t magically fix everything, but it makes me feel better..It warms my heart, lifts my mood, and reminds me that comfort still exists And that’s exactly what you do for me!! Chocolate is my healing snack, and you are my healing person With every bite, I slowly feel better and with every conversation with you, I feel calmer, safer, and more myself. 😭even though the chocolate you gave me it's wrapper always stays in my memory box tum mere liye meri chocolate ho babe jise mai kisi ke sath ni bant skti 😭`,
+
+`Tulips remind me of you I choose roses, like most people do..but you choose tulips. You love them in your own quiet, unique way, saying they’re special because fewer people choose them. And somehow, that says so much about you..every time I see tulips, I think of our little conversations those simple, warm, and yet meaningful ones 😭Tulips don’t try to be loud or flashy they stand out just by being themselves. Their beauty is gentle, different, and unforgettable… just like you so when I see tulips, I don’t just see flowers. I see your way of thinking, your uniqueness, and the beauty of choosing something real even when it’s not the obvious choice 💗`,
+
+`The moon reminds me of you because it symbolizes a lover’s infinite love...jo kisi bhi trah baya nhi hota.. no matter matter how far away it is, it never stops shining, and no matter how dark the night gets, it still finds a way to glow. That quiet presence feels like your love voh endless, aur bina mange ubharne wala pyar,since we’re in a long-distance relationship, whenever I see the moon, I feel your presence. It feels like we’re connected under the same sky, even when miles separate us. The moon is beautiful, but honestly, its beauty can’t defeat yours you shine in a way that distance can never fade hmesha`,
+
+`A bunny soft toy reminds me of you because it was the very first thing you ever gave me. I still sleep with that bunny, and it feels like we’re always together. I even named him Sugar Bunny and gave him the same nikname as you😭🤣 "my baby" because he felt sweet and special...just like you as it's given by you. I love him so much.. he feels like my own little baby. The way he smiles reminds me of you, and when I hold him while sleeping, I imagine you being my bunny. It feels deeply connected to my heart, like a piece of you staying with me.the softness of this Bunny reminds me of the softness of your love😭gentle, caring, and warm just like a papa🥺 It feels like home, like a partner who takes care of my little things, understands my small feelings, and cherishes my childish love. That’s why a soft toy reminds me of you...because your love is , safe, and always comforting and i feel like a little child 😘😘`,
+
+`Rain reminds me of you because I’ve always dreamt of being out in the rain with you..walking on the streets like kids, getting wet, laughing, and running around to protect ourselves from the tiny drops falling on us. It’s such a simple, silly picture, but it feels so pure and full of joy, like a moment where nothing else matters except us. Whenever it rains, these thoughts automatically come to my mind and bring you closer to my heart. barish ki awaz , and voh imaginary laughter make me miss you even more😭🌸Rain doesn’t just fall..it carries my thoughts to you and reminds me of all the moments I wish to live with you someday`,
+
+`A scarf reminds me of you because of our little funny talks...how we joked about red being a symbol of love and green being a symbol of care😭by linking them with fictional story characters .Those small, giggly conversations turned something so simple into something meaningful for me
+Just like a scarf wraps around and keeps you warm, you do the same in my life. You comfort me, protect me, and make me feel safe. So whenever I see a scarf, it reminds me of our laughter and the way we dream about gifting each other one someday 💞😭`,
+
+`A bear reminds me of you because bears look scary, tough, and strong on the outside, but their heart is actually the softest and loveliest while that’s exactly how you are!! Strong for the world, but in my eyes your are my gentle and soft man😘😭. From the very beginning, when we started dating, I named you Bear, and I still call you that till now because it fits you so perfectly😭and also goes with ur personality..you make me feel protected and safe, yet so loved and cared for at the same time that's why you aee my strong bear That softness you show only to me means everything. So whenever I see a bear, I don’t just see strength..I see your warmth, your love, and the comfort you give me😭🌷`,
+
+`A swan reminds me of you because swans love only once with pure heart, and when they choose their partner, they stay with them forever!! 😭and for me you are that partner!! Even if one is gone, their love doesn’t fade...they keep loving infinitely, without choosing another! 🥹 Their love is eternal, pure, and so deep that their whole world exists in just one partner...that’s how I love you. You are my swan🌷 Whenever I see a swan or even two swans together...all I see is us😭 I remember our bond, the strength between us, and the neverending love we share!!  A love that stays true, waits patiently, and always finds its way back to each other 💗be my swan forever my love no matter where time takes us!!!`,
+
+`A house reminds me of home because it’s more than just walls...it’s a place where you feel loved, safe, and completely yourself, It’s where emotions are shared, care is felt, and someone’s presence makes life meaningful. A house is where you can laugh freely, cry without fear, celebrate every little achievement,simply be with eachother! It’s a place that builds you, comforts you, and holds every moment of your life, good or bad,for me, that house is you!!! 😭💗 Whenever I think of a house, I think of you...my safe place, my comfort, my family. You are someone I can share everything with, someone who loves me, cares for me, and lets me be myself without hesitation. You are my home, my world, my everything u alone are my family a true one!! you are the person who makes me feel complete, cherished, and truly happy !!😭🌷`,
+
+`A blanket reminds me of you because it holds my tears and wraps me in comfort on the dark days when I have no one else to hold me!!  It lies over me quietly, giving me warmth and a hug without me even realizing, protecting me from the coldness of the world!! and that's exactly what you do for me. You are my blanket!!comforting me, protecting me, and giving me warmth in every way. Just like a blanket, you make me feel safe, cared for, and loved, even without words😭💗 You are my comfort, my warmth, my safe place and my listener who holds in my Stroms🌷😘`
+];
+
+
+function openModal(title, img, index){
+  audio.play().catch(()=>{});
+
+  const modal = document.getElementById('modal');
+
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalText').innerHTML =
+  flowerTexts[index - 1].replace(/\n/g, "<br>") || "";
+
+  // FORCE image hidden (no zoom ever)
+  const mImg = document.getElementById('modalImg');
+  mImg.style.display = 'none';
+  mImg.src = '';
+
+  modal.classList.add('active');
+  modal.style.display = 'flex';
+
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(){
+  const modal = document.getElementById('modal');
+  modal.classList.remove('active');
+  modal.style.display = 'none';
+
+  document.body.style.overflow = '';
+}
+
+document.querySelectorAll('.one of them').forEach(f=>{
+  f.addEventListener('click', (e)=>{
+    e.preventDefault();
+    e.stopPropagation();
+  });
+});
+
+
+
+/* Prevent flower images from zooming on click on mobile:
+   - We removed transform effects and ensured pointer-events none on imgs.
+   - Here, to be safe, we stop focus/active scaling by blurring element after click.
+*/
+document.querySelectorAll('.one of them').forEach(f=>{
+  f.addEventListener('click', ()=> f.blur());
+  f.addEventListener('keydown', (e)=>{ if(e.key === 'Enter' || e.key === ' ') { f.click(); }});
+});
+
+/* =========================
+   Floating hearts / ending hearts & kisses
+   ========================= */
+/* ❤️ Heart emoji on all pages */
+function spawnHeartEmoji(){
+  const h = document.createElement('div');
+  h.className = 'floatingHeartEmoji';
+  h.style.backgroundImage = "url('heart.png.png')";
+  h.style.left = Math.random()*100 + 'vw';
+  h.style.bottom = '-30px';
+  h.style.animationDuration = (5 + Math.random()*3) + 's';
+  document.body.appendChild(h);
+  setTimeout(()=> h.remove(), 7000);
+}
+
+   function spawnEnding(){
+  if(currentPage !== 6) return;
+
+  const container = document.getElementById('page6') || document.body;
+
+  for(let i=0;i<3;i++){
+    /* ❤️ Heart */
+    const h = document.createElement('div');
+    h.className = 'endingHeart';
+    const size = 20 + Math.random()*28;
+    h.style.width = size + 'px';
+    h.style.height = size + 'px';
+    h.style.left = Math.random()*100 + 'vw';
+    h.style.bottom = '-40px';
+    h.style.backgroundImage = "url('heart.png.png')";
+    h.style.animation = `floatUpEnding ${4 + Math.random()*2}s linear forwards`;
+    container.appendChild(h);
+    setTimeout(()=> h.remove(), 5200);
+
+    /* 💋 Kiss EMOJI */
+    const k = document.createElement('div');
+k.className = 'endingKissEmoji';
+
+const kSize = 20 + Math.random()*20;
+k.style.width = kSize + 'px';
+k.style.height = kSize + 'px';
+k.style.left = Math.random()*100 + 'vw';
+k.style.bottom = '-40px';
+k.style.backgroundImage = "url('kiss.png')";
+k.style.backgroundSize = 'contain';
+k.style.backgroundRepeat = 'no-repeat';
+k.style.animationDuration = (4 + Math.random()*2) + 's';
+
+container.appendChild(k);
+    setTimeout(()=> k.remove(), 5200);
+  }
+}
+
+function spawnEnding(){
+  if(currentPage !== 6) return;
+
+  const container = document.getElementById('page6') || document.body;
+
+  for(let i=0;i<3;i++){
+
+    /* 💋 Kiss EMOJI */
+    const k = document.createElement('div');
+    k.className = 'endingKissEmoji';
+     h.style.backgroundImage = "url('kiss.png')";
+    k.style.left = Math.random()*100 + 'vw';
+    k.style.bottom = '-40px';
+    k.style.animationDuration = (4 + Math.random()*2) + 's';
+    container.appendChild(k);
+    setTimeout(()=> k.remove(), 5200);
+  }
+}
+
+const endingInterval = setInterval(spawnEnding, 800);
+
+
+
+/* =========================
+   Petals on Garden Page (page5)
+   ========================= */
+let petalsTimer = null;
+function spawnPetal(){
+  // create a small petal element (using an emoji fallback or image)
+  const p = document.createElement('div');
+  p.className = 'petal';
+  const size = 12 + Math.random()*22;
+  p.style.position = 'absolute';
+  p.style.left = (5 + Math.random()*90) + 'vw';
+  p.style.top = '-30px';
+  p.style.width = size + 'px';
+  p.style.height = size + 'px';
+  p.style.zIndex = 2;
+  // use background image if provided else use a tiny pink circle / emoji
+  // Prefer using an image 'petal.png' if you have one
+  p.style.backgroundImage = "url('petal.png')";
+  p.style.backgroundSize = 'contain';
+  p.style.backgroundRepeat = 'no-repeat';
+  p.style.opacity = 0.95;
+  p.style.pointerEvents = 'none';
+  // random duration and slight horizontal drift
+  const dur = 5000 + Math.random()*4000;
+  // animate via CSS transition
+  p.style.transition = `transform ${dur}ms linear, opacity ${dur}ms linear`;
+  document.getElementById('petalsLayer').appendChild(p);
+  // delay then set transform
+  requestAnimationFrame(()=> {
+    const driftX = (Math.random()*120 - 60); // -60..60
+    p.style.transform = `translate(${driftX}px, ${window.innerHeight + 80}px) rotate(${Math.random()*720}deg)`;
+    p.style.opacity = 0;
+  });
+  setTimeout(()=> p.remove(), dur + 200);
+}
+function startPetals(){
+  if(petalsTimer) return;
+  petalsTimer = setInterval(()=> {
+    // spawn 1-2 petals per tick
+    const count = Math.random() > 0.6 ? 2 : 1;
+    for(let i=0;i<count;i++) spawnPetal();
+  }, 700);
+}
+function stopPetals(){
+  if(!petalsTimer) return;
+  clearInterval(petalsTimer);
+  petalsTimer = null;
+  // remove remaining petals
+  const layer = document.getElementById('petalsLayer');
+  if(layer) layer.innerHTML = '';
+}
+
+/* initialize visuals depending on start page */
+handlePageVisuals();
+
+/* Stop intervals when leaving page to keep CPU low — handled by checks in spawn functions */
+/* Note: The spawnEnding and spawnHeart functions already check currentPage */
+
+/* =========================
+   Accessibility: close modal on ESC
+   ========================= */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'Escape') closeModal();
+});
+
+/* Ensure clicking interactive elements starts audio (works for autoplay restrictions) */
+['click','touchstart'].forEach(ev=>{
+  document.addEventListener(ev, ()=> {
+    audio.play().catch(()=>{});
+  }, {passive:true});
+});
+
+/* cleanup when unloading */
+window.addEventListener('beforeunload', ()=>{
+  clearInterval(heartEmojiInterval);
+  clearInterval(endingInterval);
+  stopPetals();
+});
+/* Floating hearts — same feel as code 2 */
+function spawnSoftHeart(){
+  const heart = document.createElement('div');
+  heart.className = 'floatingHeart';
+
+  // random horizontal position
+  heart.style.left = Math.random() * 100 + 'vw';
+
+  // random size (same range as code 2)
+  const size = Math.random() * 25 + 20;
+  heart.style.width = size + 'px';
+  heart.style.height = size + 'px';
+
+  // slight random rotation
+  heart.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+
+/* spawn every 1 second */
+setInterval(spawnSoftHeart, 1000);
+
+</script>
+</body>
+</html>
